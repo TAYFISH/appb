@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backstage Learning App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #000;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .smartphone {
+      width: 414px;
+      height: 896px;
+      background-color: #111;
+      border: 16px solid #333;
+      border-radius: 36px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(255,255,255,0.1);
+    }
+
+    .app {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      box-sizing: border-box;
+      padding-bottom: 20px;
+    }
+
+    header {
+      background-color: #111;
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header img {
+      height: 40px;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      position: relative;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1em;
+      position: relative;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #111;
+      top: 100%;
+      right: 0;
+      min-width: 180px;
+      flex-direction: column;
+      border: 1px solid #333;
+      z-index: 20;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: flex;
+    }
+
+    .dropdown-content a {
+      padding: 10px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9em;
+      white-space: nowrap;
+    }
+
+    .hero {
+      background: url('hero-image.jpg') center center / cover no-repeat;
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      margin-top: 60px;
+    }
+
+    .hero h1 {
+      font-size: 1.8em;
+      background: rgba(0,0,0,0.6);
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    section {
+      padding: 20px;
+      max-width: 380px;
+      margin: auto;
+      box-sizing: border-box;
+    }
+
+    h3 {
+      color: #e60000;
+    }
+
+    .curso-detalhe {
+      display: none;
+      text-align: center;
+      padding-top: 20px;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .curso-detalhe.active {
+      display: block;
+    }
+
+    .curso-detalhe img {
+      max-width: 100%;
+      height: auto;
+      margin: 20px auto;
+    }
+
+    .inscricao-button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background-color: #fff;
+      color: #000;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .inscricao-button:hover {
+      background-color: #e60000;
+      color: #fff;
+    }
+
+    .voltar-button {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      padding: 8px 15px;
+      background-color: #fff;
+      color: #000;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      display: none;
+      z-index: 50;
+    }
+
+    .login-screen {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      z-index: 100;
+      transition: opacity 0.8s ease;
+    }
+
+    .login-screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .login-screen img {
+      width: 150px;
+    }
+
+    .login-screen input {
+      width: 70%;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      font-size: 1em;
+    }
+
+    .login-screen button {
+      width: 75%;
+      padding: 10px;
+      background-color: #e60000;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="smartphone">
+    <div class="login-screen" id="loginScreen">
+      <img src="logopretobrancoCópia.png" alt="Logo">
+      <input type="email" id="email" placeholder="Email">
+      <input type="password" id="password" placeholder="Password">
+      <button onclick="entrar()">Entrar</button>
+      <h2 id="welcome-text" style="color:#fff;">Bem-vindo!</h2>
+    </div>
+
+    <div class="app" id="appContent" style="display:none;">
+      <header>
+        <img src="logopretobrancoCópia.png" alt="Logo">
+        <nav>
+          <div class="dropdown">
+            <a href="#" id="link-cursos">Cursos</a>
+            <div class="dropdown-content">
+              <a href="#" onclick="mostrarCurso('curso1')">Backstage Learning</a>
+              <a href="#" onclick="mostrarCurso('curso2')">Halloween Backstage Learning</a>
+              <a href="#" onclick="mostrarCurso('curso3')">Premium Backstage Learning</a>
+            </div>
+          </div>
+        </nav>
+      </header>
+
+      <button class="voltar-button" id="voltarBtn" onclick="voltarInicio()">Início</button>
+
+      <div class="hero">
+        <h1>Formação que Transforma</h1>
+      </div>
+
+      <section id="empresa">
+        <h3>Quem Somos</h3>
+        <p id="empresa-info">A Backstage Learning é uma empresa dedicada à formação inovadora com foco em soluções personalizadas para o desenvolvimento pessoal e profissional.</p>
+      </section>
+
+      <div id="cursos-container">
+        <section id="curso1" class="curso-detalhe">
+          <img src="logopretobrancoCópia.png" alt="Backstage Learning">
+          <h3>Backstage Learning</h3>
+          <p>O curso Backstage Learning é uma formação presencial intensiva, desenvolvida para capacitar os participantes com as competências essenciais na preparação, organização e gestão de um backstage profissional. Este curso é ideal para quem pretende iniciar-se no mundo da produção de eventos, espetáculos ou ambientes técnicos de bastidores. Com uma abordagem prática e orientada para a realidade do setor, os formandos terão a oportunidade de trabalhar com cenários simulados e equipamentos reais, desenvolvendo habilidades técnicas e operacionais fundamentais para garantir o bom funcionamento de qualquer evento.</p>
+          <form class="inscricao-form" onsubmit="enviarInscricao(event, 'mensagem1')">
+            <input type="text" placeholder="Nome" required><br>
+            <input type="email" placeholder="Email" required><br>
+            <button type="submit" class="inscricao-button">Inscrever-se</button>
+          </form>
+          <p id="mensagem1" style="display:none;color:#0f0;">Inscrição enviada!</p>
+        </section>
+
+        <section id="curso2" class="curso-detalhe">
+          <img src="halloweenlogo.png" alt="Halloween Backstage Learning">
+          <h3>Halloween Backstage Learning</h3>
+          <p>O Halloween Backstage Learning é uma formação temática única e envolvente, pensada para todos os que desejam aprender a preparar, organizar e executar um evento assustador de forma profissional. Neste curso intensivo de curta duração, os participantes mergulham no universo dos eventos temáticos, explorando técnicas criativas e logísticas para transformar qualquer espaço num cenário digno de um filme de terror.</p>
+          <form class="inscricao-form" onsubmit="enviarInscricao(event, 'mensagem2')">
+            <input type="text" placeholder="Nome" required><br>
+            <input type="email" placeholder="Email" required><br>
+            <button type="submit" class="inscricao-button">Inscrever-se</button>
+          </form>
+          <p id="mensagem2" style="display:none;color:#0f0;">Inscrição enviada!</p>
+        </section>
+
+        <section id="curso3" class="curso-detalhe">
+          <img src="Premiumlogo.png" alt="Premium Backstage Learning">
+          <h3>Premium Backstage Learning</h3>
+          <p>O Premium Backstage Learning é a versão mais completa e avançada da nossa oferta formativa. Destinado a quem procura uma formação aprofundada, com orientação personalizada e acesso privilegiado a conteúdos e experiências práticas exclusivas. Este curso foi desenhado para profissionais e aspirantes que pretendem dominar, com confiança, todas as etapas da gestão de bastidores — desde o planeamento técnico ao controlo de operações em tempo real. Este é o curso ideal para quem quer ir além do básico e posicionar-se no topo do mercado de eventos e espetáculos.</p>
+          <form class="inscricao-form" onsubmit="enviarInscricao(event, 'mensagem3')">
+            <input type="text" placeholder="Nome" required><br>
+            <input type="email" placeholder="Email" required><br>
+            <button type="submit" class="inscricao-button">Inscrever-se</button>
+          </form>
+          <p id="mensagem3" style="display:none;color:#0f0;">Inscrição enviada!</p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function entrar() {
+      const loginScreen = document.getElementById('loginScreen');
+      const appContent = document.getElementById('appContent');
+      loginScreen.classList.add('hidden');
+      setTimeout(() => {
+        loginScreen.style.display = 'none';
+        appContent.style.display = 'block';
+      }, 800);
+    }
+
+    function mostrarCurso(id) {
+      const cursos = document.querySelectorAll('.curso-detalhe');
+      cursos.forEach(c => c.classList.remove('active'));
+      const curso = document.getElementById(id);
+      if(curso) curso.classList.add('active');
+      document.getElementById('empresa').style.display = 'none';
+      document.getElementById('voltarBtn').style.display = 'block';
+      document.getElementById('cursos-container').scrollIntoView({behavior: 'smooth', block: 'start'});
+    }
+
+    function voltarInicio() {
+      const cursos = document.querySelectorAll('.curso-detalhe');
+      cursos.forEach(c => c.classList.remove('active'));
+      document.getElementById('empresa').style.display = 'block';
+      document.getElementById('voltarBtn').style.display = 'none';
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    function enviarInscricao(event, mensagemId) {
+      event.preventDefault();
+      document.getElementById(mensagemId).style.display = 'block';
+    }
+  </script>
+</body>
+</html>
